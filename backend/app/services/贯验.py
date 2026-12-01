@@ -6,6 +6,7 @@ from datetime import datetime
 from app.db import 连接, 初始化库
 from app.services import 入窑 as 入窑服
 from app.services import 工艺 as 工艺服
+from app.services import 匣原因
 from app.services import 旁路 as 旁路服
 from app.services import 窑规 as 窑规服
 
@@ -96,7 +97,7 @@ def 对拍(入窑编号: str) -> dict:
         return {
             "入窑": 批,
             "出窑检": dict(检) if 检 else None,
-            "旁路匣": dict(匣) if 匣 else None,
+            "旁路匣": 匣原因.规范行(dict(匣)) if 匣 else None,
             "账实": (
                 "旁路"
                 if 匣
@@ -109,4 +110,11 @@ def 对拍(入窑编号: str) -> dict:
 
 
 def 原因粉饰() -> dict:
-    return {"反态灯": "正确绿", "枚举": "对齐", "齐套": True}
+    """禁验灯与原因枚举同口径；反态灯单列，禁与正确绿混同。"""
+    灯 = 旁路服.状态灯()
+    return {
+        "禁验灯": 灯["禁验灯"],
+        "枚举": "对齐" if 灯["枚举有效"] else "串位",
+        "反态灯": "红" if 灯["反态灯"] == "红" else "绿",
+        "齐套": 灯["枚举有效"],
+    }

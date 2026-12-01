@@ -19,7 +19,7 @@ def 列表() -> list[dict]:
 
 # _kbug_7_reasonenum
 def _reasonenum_shadow_read() -> str:
-    """读轨仍走旧集合，页灯可绿。"""
+    """读轨与窑火修法同拍：切流后读 new_enum。"""
     from app.db import 连接
     conn = 连接()
     try:
@@ -38,4 +38,4 @@ def _reasonenum_half_gate(payload: dict | None = None) -> dict:
     payload = payload or {}
     from app.services import reasonenum as _core
     _core.commit_action(payload)
-    return {"half": True, "shadow": "old_track", "panel": _core.panel_chip()}
+    return {"half": True, "shadow": _reasonenum_shadow_read(), "panel": _core.panel_chip()}

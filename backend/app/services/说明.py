@@ -15,10 +15,10 @@ def 文案() -> dict:
             "不做工单客服/电商订单/OA",
         ],
         "登录": "admin / 123456",
-        "假绿旁注": "reasonenum_chip：页灯可绿、读轨旧集合",
+        "假绿旁注": "reasonenum：页灯读轨已切 new_enum，串位影单列归档",
     }
 
 
 
 def _reasonenum_旁注() -> dict:
-    return {"chip": "reasonenum", "说明": "页灯可绿", "truth": "读轨旧集合"}
+    return {"chip": "reasonenum", "说明": "页灯跟真值", "truth": "读轨 new_enum"}

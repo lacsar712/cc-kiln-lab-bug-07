@@ -254,6 +254,17 @@ def api_旁路列表():
     return jsonify(旁路服.列表())
 
 
+@app.get("/api/旁路/<bxid>")
+def api_旁路详情(bxid: str):
+    err = _护()
+    if err:
+        return err
+    row = 旁路服.详情(bxid)
+    if not row:
+        return jsonify({"错误": "不存在"}), 404
+    return jsonify(row)
+
+
 @app.post("/api/旁路")
 def api_旁路入匣():
     err = _护()
@@ -399,6 +410,33 @@ def api_reasonenum_动作():
         return err
     from app.services import reasonenum as _m
     return jsonify(_m.commit_action(request.get_json(silent=True) or {}))
+
+
+@app.get("/api/reasonenum/审计")
+def api_reasonenum_审计():
+    err = _护()
+    if err:
+        return err
+    from app.services import reasonenum_audit as _a
+    return jsonify(_a.audit_summary())
+
+
+@app.get("/api/旁路灯")
+def api_旁路灯():
+    err = _护()
+    if err:
+        return err
+    灯 = 旁路服.状态灯()
+    return jsonify(灯)
+
+
+@app.get("/api/旁路对账")
+def api_旁路对账():
+    err = _护()
+    if err:
+        return err
+    对账 = 旁路服.对账匣册()
+    return jsonify(对账)
 
 @app.get("/static/<path:filename>")
 def 静态(filename: str):
